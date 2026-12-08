@@ -1,4 +1,4 @@
-name: Build SOSO
+name: بناء
 on:
   workflow_dispatch:
 jobs:
@@ -9,10 +9,12 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
-      - run: chmod +x gradlew
-      - run: ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          name: SOSO-Keyboard
-          path: app/build/outputs/apk/debug/*.apk
+          gradle-version: '8.7'
+      - name: ترتيب الملفات وبناء
+        run: |
+          ls -la
+          mkdir -p app/src/main/java app/src/main/res/values app/src/main/res/layout app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26
+          cat >
